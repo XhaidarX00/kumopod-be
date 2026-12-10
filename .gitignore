@@ -4,7 +4,7 @@
 .env.*.local
 
 # Go binaries & test outputs
-server
+/server
 *.exe
 *.exe~
 *.dll
