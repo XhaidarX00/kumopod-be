@@ -1,0 +1,29 @@
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+
+# Go binaries & test outputs
+server
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.out
+
+# Vercel
+.vercel
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE / Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.sw?
