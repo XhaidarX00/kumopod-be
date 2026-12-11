@@ -108,6 +108,10 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, http.StatusForbidden, "ACCOUNT_SUSPENDED", "Akun ini sedang ditangguhkan oleh administrator.")
 		return
 	}
+	if strings.TrimSpace(passHash) == "" {
+		httpx.WriteError(w, http.StatusUnauthorized, "PASSWORD_NOT_SET", "Akun ini terdaftar lewat Google atau Email OTP. Silakan masuk menggunakan Google atau kode verifikasi email.")
+		return
+	}
 	if err := bcrypt.CompareHashAndPassword([]byte(passHash), []byte(body.Password)); err != nil {
 		httpx.WriteError(w, http.StatusUnauthorized, "INVALID_CREDENTIALS", "Email atau password tidak sesuai.")
 		return

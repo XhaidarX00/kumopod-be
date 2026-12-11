@@ -20,6 +20,9 @@ var modelsRoutingMigrationSQL string
 //go:embed migrations/003_sumopod_payment.sql
 var sumopodPaymentMigrationSQL string
 
+//go:embed migrations/004_auth_oauth_otp.sql
+var authOAuthOTPMigrationSQL string
+
 func ConnectAndMigrate(ctx context.Context, databaseURL string, autoMigrate, autoSeed bool) (*pgxpool.Pool, error) {
 	cfg, err := pgxpool.ParseConfig(databaseURL)
 	if err != nil {
@@ -56,14 +59,18 @@ func ConnectAndMigrate(ctx context.Context, databaseURL string, autoMigrate, aut
 			pool.Close()
 			return nil, fmt.Errorf("run migration 003_sumopod_payment.sql: %w", err)
 		}
+		if _, err := pool.Exec(ctx, authOAuthOTPMigrationSQL); err != nil {
+			pool.Close()
+			return nil, fmt.Errorf("run migration 004_auth_oauth_otp.sql: %w", err)
+		}
 	}
 
-	// if autoSeed {
-	// 	if err := seedDefaults(ctx, pool); err != nil {
-	// 		pool.Close()
-	// 		return nil, fmt.Errorf("seed defaults: %w", err)
-	// 	}
-	// }
+	if autoSeed {
+		if err := seedDefaults(ctx, pool); err != nil {
+			pool.Close()
+			return nil, fmt.Errorf("seed defaults: %w", err)
+		}
+	}
 
 	return pool, nil
 }

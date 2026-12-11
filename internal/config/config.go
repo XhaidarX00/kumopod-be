@@ -19,6 +19,16 @@ type Config struct {
 	JWTSecret          string
 	JWTExpiryHours     int
 
+	// Google OAuth, Cloudflare Turnstile & SumoPod SMTP (Email OTP)
+	GoogleClientID     string
+	TurnstileSecretKey string
+	SMTPHost           string
+	SMTPPort           int
+	SMTPUseSSL         bool
+	SMTPUsername       string
+	SMTPPassword       string
+	SMTPFrom           string
+
 	// Rotator defaults
 	RotatorStrategy              string
 	RotatorCooldownSeconds       int
@@ -64,6 +74,14 @@ func Load() *Config {
 		RedisURL:                     strings.TrimSpace(os.Getenv("REDIS_URL")),
 		JWTSecret:                    envOr("JWT_SECRET", "dev-only-kumopod-secret-change-in-production"),
 		JWTExpiryHours:               envInt("JWT_EXPIRY_HOURS", 72),
+		GoogleClientID:               strings.TrimSpace(os.Getenv("GOOGLE_CLIENT_ID")),
+		TurnstileSecretKey:           strings.TrimSpace(os.Getenv("TURNSTILE_SECRET_KEY")),
+		SMTPHost:                     envOr("SMTP_HOST", "smtp.sumopod.com"),
+		SMTPPort:                     envInt("SMTP_PORT", 465),
+		SMTPUseSSL:                   envBool("SMTP_USE_SSL", true),
+		SMTPUsername:                 strings.TrimSpace(os.Getenv("SMTP_USERNAME")),
+		SMTPPassword:                 strings.TrimSpace(os.Getenv("SMTP_PASSWORD")),
+		SMTPFrom:                     envOr("SMTP_FROM", "KumoPod <no-reply@kumopod.dev>"),
 		RotatorStrategy:              envOr("ROTATOR_STRATEGY", "round_robin"),
 		RotatorCooldownSeconds:       envInt("ROTATOR_COOLDOWN_SECONDS", 60),
 		RotatorCrossProviderFallback: envBool("ROTATOR_CROSS_PROVIDER_FALLBACK", false),
@@ -75,8 +93,8 @@ func Load() *Config {
 		SumoPodMPAPIKey:              strings.TrimSpace(os.Getenv("SUMOPOD_MP_API_KEY")),
 		SumoPodMPWebhookSecret:       strings.TrimSpace(os.Getenv("SUMOPOD_MP_WEBHOOK_SECRET")),
 		SumoPodMPWebhookToken:        strings.TrimSpace(os.Getenv("SUMOPOD_MP_WEBHOOK_TOKEN")),
-		SumoPodMPSuccessURL:          envOr("SUMOPOD_MP_SUCCESS_URL", "http://localhost:5173/billing?topup=success"),
-		SumoPodMPCancelURL:           envOr("SUMOPOD_MP_CANCEL_URL", "http://localhost:5173/billing?topup=cancel"),
+		SumoPodMPSuccessURL:          strings.TrimSpace(os.Getenv("SUMOPOD_MP_SUCCESS_URL")),
+		SumoPodMPCancelURL:           strings.TrimSpace(os.Getenv("SUMOPOD_MP_CANCEL_URL")),
 		PodsOrchestratorMode:         envOr("PODS_ORCHESTRATOR_MODE", "auto"),
 		DockerSocketPath:             envOr("DOCKER_SOCKET_PATH", "/var/run/docker.sock"),
 		PodsBaseDomain:               envOr("PODS_BASE_DOMAIN", "pods.kumopod.dev"),

@@ -99,6 +99,9 @@ func New(ctx context.Context) (*App, error) {
 		// Public Auth & Webhooks
 		api.Post("/auth/register", authH.Register)
 		api.Post("/auth/login", authH.Login)
+		api.Post("/auth/google", authH.GoogleAuth)
+		api.Post("/auth/otp/send", authH.SendOTP)
+		api.Post("/auth/otp/verify", authH.VerifyOTP)
 		api.Post("/auth/verify-email", authH.VerifyEmail)
 		api.Post("/auth/forgot-password", authH.ForgotPassword)
 		api.Post("/auth/reset-password", authH.ResetPassword)
